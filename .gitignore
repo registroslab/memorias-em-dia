@@ -1,0 +1,22 @@
+# Credenciais e identificadores: nunca versionar
+.clasp.json
+.clasprc.json
+creds.json
+.env
+.env.*
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Diário: fotos, frases e exportações nunca vão para o GitHub
+fotos/
+privado/
+exportacao*.json
+*.csv
+*.xlsx
+*.jpg
+*.jpeg
+*.heic
+
+node_modules/
+.DS_Store
+Thumbs.db

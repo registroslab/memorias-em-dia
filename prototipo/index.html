@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memórias em Dia</title>
+<meta name="claude:search" content="Protótipo de diário pessoal em português com uma foto e uma frase por dia. A pessoa registra o dia, vê o ano em miniaturas num calendário, revê o mesmo dia em anos anteriores e busca por palavra, pessoa ou lugar. Visual coral e grafite com fotos instantâneas ilustradas. Também: diário de fotos, journal, álbum do ano.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Outfit:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--coral:#e9503a;--dark:#263030;--bg:light-dark(#fff,#161d1d);--ink:light-dark(#1f2828,#f1f4f3);--mute:light-dark(#586565,#aab8b7);--line:light-dark(#d9e0df,#3a4747);--soft:light-dark(#ffe7df,#3d2723);--card:light-dark(#fff,#f7f5f2);--act:light-dark(#c93a25,#ff8f7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h2{font-size:32px;line-height:1.08;font-weight:700}
+.in{max-width:1040px;margin:auto;padding-inline:max(16px,4vw)}
+button,.btn{font:600 16px Outfit,system-ui,sans-serif;min-height:46px;padding:8px 18px;border:0;border-radius:12px;background:#c93a25;color:#fff;cursor:pointer}
+.ghost{background:none;color:var(--ink);border:1.5px solid var(--line)}
+:focus-visible,.pick:has(:focus-visible){outline:3px solid var(--act);outline-offset:2px}
+input,textarea{font:16px/1.4 Outfit,system-ui,sans-serif;width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.pol{background:var(--card);color:#1f2828;padding:12px 12px 0;border-radius:4px;box-shadow:0 1px 3px #0003,0 10px 26px #0002;display:block;width:100%}
+.pol .ph{aspect-ratio:1;overflow:hidden;background:#ffd9ce;display:block;position:relative}
+.ph svg,.ph img{width:100%;height:100%;display:block;object-fit:cover}
+.pol .cap{display:block;font:600 27px/1.1 Caveat,cursive;padding:14px 6px 18px;min-height:70px;text-align:center;overflow-wrap:anywhere}
+.sub{color:var(--mute)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="s0" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#8fd6e8"/><circle cx="74" cy="24" r="10" fill="#fff3b8"/><rect y="48" width="100" height="26" fill="#1b8fa6"/><path d="M0 66q12-6 25 0t25 0t25 0t25 0v12H0z" fill="#4cb8c7"/><path d="M0 76q30-8 55 0t45-2v26H0z" fill="#f4dba6"/><path d="M30 50h22l-4 7H34z" fill="#fff"/><path d="M41 26v23H28z" fill="#fff"/><path d="M43 30l10 19H43z" fill="#e9503a"/></symbol>
+<symbol id="s1" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#ffb26b"/><rect y="30" width="100" height="30" fill="#ff8157"/><circle cx="50" cy="56" r="18" fill="#ffe08a"/><path d="M0 58q25-12 50 0t50-2v44H0z" fill="#8b3a4a"/><path d="M0 74q30-14 60-2t40 2v26H0z" fill="#5b2438"/><path d="M80 80V38" stroke="#2f1322" stroke-width="3"/><path d="M80 40q-16-8-20 4q12-4 20-4q-4-14-16-14q10 4 16 14q4-16 16-12q-10 2-16 12q14-4 18 8q-8-8-18-8z" fill="#2f1322"/></symbol>
+<symbol id="s2" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#3f7f78"/><rect y="66" width="100" height="34" fill="#b97a4b"/><ellipse cx="48" cy="78" rx="34" ry="7" fill="#fff"/><path d="M26 46h42v14q0 18-21 18T26 60z" fill="#f7f3ea"/><path d="M68 50q14 0 12 10t-15 9" fill="none" stroke="#f7f3ea" stroke-width="5"/><ellipse cx="47" cy="47" rx="21" ry="5" fill="#5c321d"/><path d="M40 36q-5-7 0-13M53 36q-5-7 0-13" fill="none" stroke="#d6efe9" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="s3" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#26304f"/><circle cx="24" cy="22" r="9" fill="#ffeec2"/><path d="M0 100V52h16v-14h18v20h12V30h20v24h10V42h24v58z" fill="#3d4a78"/><path d="M6 62h4m-4 10h4M22 48h5m-5 11h5m-5 11h5M52 40h6m-6 12h6m-6 12h6m-6 12h6M84 52h6m-6 12h6m-6 12h6" stroke="#ffd36b" stroke-width="5"/><rect y="88" width="100" height="12" fill="#1a2138"/></symbol>
+<symbol id="s4" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#7f9aa8"/><path d="M12 34q0-14 16-13q8-13 24-7q16-6 20 8q18 0 16 14z" fill="#e6edf0"/><path d="M20 44l-5 14M40 42l-5 14M62 44l-5 14M84 42l-5 14M28 64l-4 11M76 64l-4 11" stroke="#d3ebf5" stroke-width="2.5" stroke-linecap="round"/><path d="M28 70a22 22 0 0 1 44 0z" fill="#e9503a"/><path d="M50 70v17q0 6 6 6" fill="none" stroke="#263030" stroke-width="3"/><rect y="94" width="100" height="6" fill="#566e7a"/></symbol>
+<symbol id="s5" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#bfe6ee"/><path d="M0 60q30-18 60-4t40-4v48H0z" fill="#7cc06a"/><path d="M0 78q40-16 100 0v22H0z" fill="#4d9a4b"/><rect x="28" y="50" width="6" height="28" fill="#70452a"/><circle cx="31" cy="38" r="19" fill="#2f7d43"/><circle cx="24" cy="33" r="9" fill="#46995a"/><path d="M58 76h28M62 76v10M82 76v10M58 68h28" stroke="#8a5330" stroke-width="4"/></symbol>
+<symbol id="s6" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#ffc6cf"/><path d="M0 12l14 12l14-12l14 12l14-12l14 12l14-12l16 14V0H0z" fill="#e9503a"/><rect y="78" width="100" height="22" fill="#d76a7e"/><rect x="24" y="52" width="52" height="28" rx="4" fill="#7b4027"/><path d="M24 56q0-8 8-8h36q8 0 8 8v6q-6 8-13 0t-13 0t-13 0t-13 0z" fill="#fff"/><path d="M38 48V34M50 48V32M62 48V34" stroke="#2a8c93" stroke-width="4"/><circle cx="38" cy="30" r="3.5" fill="#ffb52e"/><circle cx="50" cy="28" r="3.5" fill="#ffb52e"/><circle cx="62" cy="30" r="3.5" fill="#ffb52e"/></symbol>
+<symbol id="s7" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#ffe3a8"/><circle cx="72" cy="26" r="11" fill="#fff8dc"/><path d="M0 54l24-26l20 22l18-16l38 22v44H0z" fill="#a6b98a"/><path d="M0 60h100v40H0z" fill="#d49a5c"/><path d="M44 60h12l26 40H18z" fill="#4a4f55"/><path d="M50 64v6m0 6v8m0 6v10" stroke="#fff" stroke-width="3"/><path d="M12 76V58m0 10h-6v-6m6 10h6v-8" stroke="#3b7a4a" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="s8" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#e8b04a"/><rect y="70" width="100" height="30" fill="#8a4f3a"/><path d="M14 44q20-8 36 2q16-10 36-2v36q-20-8-36 2q-16-10-36-2z" fill="#fffaf0"/><path d="M50 46v36" stroke="#c9b99c" stroke-width="2"/><path d="M21 53q12-3 22 2M21 61q12-3 22 2M57 55q12-5 22-2M57 63q12-5 22-2" fill="none" stroke="#a89a84" stroke-width="2.5"/><path d="M68 41v18l5-4l5 4V41z" fill="#e9503a"/></symbol>
+<symbol id="s9" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#1d2747"/><g stroke-width="3" stroke-linecap="round"><path d="M34 34V16m0 18l13-13M34 34h18M34 34l13 13M34 34v18M34 34L21 47M34 34H16M34 34L21 21" stroke="#ff8a70"/><path d="M72 46V34m0 12l9-9m-9 9h12m-12 0l9 9m-9-9v12m0-12l-9 9m9-9H60m12 0l-9-9" stroke="#ffe08a"/></g><rect y="72" width="100" height="28" fill="#2b4a78"/><path d="M26 80h16M66 84h14M30 90h10" stroke="#ff8a70" stroke-width="2.5"/></symbol>
+<symbol id="s10" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#ffd9ce"/><circle cx="50" cy="64" r="20" fill="#ff9d6b"/><path d="M50 34v-10M27 43l-7-7M73 43l7-7" stroke="#ff9d6b" stroke-width="5" stroke-linecap="round"/><rect y="64" width="100" height="36" fill="#e9503a"/></symbol>
+</svg>
+
+<style>
+header{background:var(--dark);color:#fff}
+header .in{display:flex;align-items:center;gap:12px;min-height:68px}
+header h1{font-size:21px;font-weight:700;flex:1}
+nav{display:flex;gap:4px}
+nav a{color:#d5dfde;text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:10px;min-height:44px;display:flex;align-items:center;gap:7px}
+nav a[aria-current]{background:#c93a25;color:#fff}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{padding-block:26px 60px}
+@media(max-width:699px){nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--dark);padding:6px 6px max(6px,env(safe-area-inset-bottom));justify-content:space-around}nav a{flex-direction:column;gap:1px;font-size:13px;padding:6px 4px;flex:1}main{padding-bottom:110px}}
+</style>
+<header><div class="in">
+<svg width="42" height="42" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="23" fill="#93b1c6"/><g fill="none" stroke="#2b302f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 34H33L40 22H60L67 34H85V80H15z"/><path d="M37 57l9 9 18-19"/></g></svg>
+<h1>Memórias em Dia</h1>
+<nav aria-label="Telas">
+<a href="#hoje"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></svg>Hoje</a>
+<a href="#calendario"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>Calendário</a>
+<a href="#neste-dia"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.200M4 4v4h4M12 8v5l3 2"/></svg>Neste dia</a>
+<a href="#buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg>Buscar</a></nav></div></header>
+<main class="in">
+
+<style>
+.day{display:flex;align-items:center;gap:8px;margin-bottom:20px}.day div{flex:1;text-align:center}
+.sq{width:46px;padding:0;font-size:22px;flex:none}
+.sq:disabled{opacity:.3;cursor:default}
+.new{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 44px;align-items:start}
+.new .pol{max-width:420px;margin:auto}
+.pick{cursor:pointer}.pick input{position:absolute;opacity:0;width:1px;height:1px;padding:0}
+.pick .tag{position:absolute;inset:auto 10px 10px;background:#263030;color:#fff;border-radius:10px;padding:10px;text-align:center;font-weight:600}
+form{display:grid;gap:16px}form>label>span,legend{display:block;font-weight:600;margin-bottom:6px;padding:0}
+fieldset{border:0;margin:0;padding:0}.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.moods label{text-align:center;font-size:13px;padding:8px 0;border-radius:12px;cursor:pointer;position:relative}
+.moods input{position:absolute;opacity:0;width:1px;height:1px;padding:0}
+.face{width:34px;height:34px;display:block;margin:0 auto 4px}.face circle{fill:#ffc75f}.face path{fill:none;stroke:#263030;stroke-width:2.500;stroke-linecap:round}
+.moods label:has(:checked){background:var(--soft);font-weight:700}.moods label:has(:focus-visible){outline:3px solid var(--act)}
+#msg{font-weight:600;color:var(--act)}#msg:empty{display:none}
+.note{font-size:14px;color:var(--mute);margin-top:30px}
+.note button{min-height:44px;font-size:14px;padding:4px 12px;margin-top:8px}
+</style>
+<section id="v-hoje">
+<div class="day"><button class="ghost sq" id="dp" aria-label="Dia anterior">‹</button><div><h2 id="dt"></h2><p class="sub" id="ds"></p></div><button class="ghost sq" id="dn" aria-label="Próximo dia">›</button></div>
+<div class="new"><label class="pol pick"><input type="file" id="foto" accept="image/*" aria-label="Escolher foto do dia"><span class="ph"><span id="pv"></span><span class="tag" id="tag"></span></span><span class="cap" id="cap"></span></label>
+<form id="f"><label><span>Uma frase sobre o dia</span><textarea id="frase" rows="2" maxlength="140" placeholder="O que você quer lembrar?"></textarea></label>
+<fieldset><legend>Como foi?</legend><div class="moods" id="moods"></div></fieldset>
+<label><span>Lugar</span><input id="lugar" maxlength="60" placeholder="Opcional"></label>
+<label><span>Pessoas</span><input id="gente" maxlength="120" placeholder="Separe os nomes com vírgula"></label>
+<p id="msg" role="status"></p><button id="ok">Guardar memória</button><button type="button" class="ghost" id="del">Apagar este dia</button></form></div>
+<p class="note">Protótipo: as memórias de 2024 a 2026 são exemplos fictícios. O que você registrar fica só neste navegador e pode se perder; a versão real guardará tudo no seu Google Drive.<br><button class="ghost" id="reset">Apagar meus testes</button></p></section>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}.top h2{flex:1 1 180px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.grid>span{text-align:center;font-size:13px;color:var(--mute)}
+.grid button{aspect-ratio:1;min-height:0;padding:0;border-radius:8px;overflow:hidden;position:relative;background:none;border:1.5px dashed var(--line);color:var(--mute);font-size:15px}
+.grid button.on{border:0}.grid button:disabled{border-color:transparent;opacity:.5;cursor:default}
+.grid .ph{position:absolute;inset:0}.grid b{position:absolute;left:3px;top:3px;background:#263030;color:#fff;border-radius:5px;font-size:13px;line-height:1;padding:3px 4px}
+.grid .now{outline:3px solid var(--act);outline-offset:1px}
+.yr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 18px}
+.yr>button{align-self:start;background:none;color:var(--ink);padding:0;text-align:left;border-radius:6px}.yr i{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:6px}.yr u{aspect-ratio:1;border-radius:3px;background:var(--line)}.yr .x{background:none}.yr .fut{opacity:.4}
+</style>
+<section id="v-calendario" hidden><div class="top"><h2 id="ct"></h2><button class="ghost sq" id="cp" aria-label="Voltar">‹</button><button class="ghost sq" id="cn" aria-label="Avançar">›</button><button class="ghost" id="cm"></button></div><p class="sub" id="cc" style="margin-bottom:14px"></p><div id="cal"></div></section>
+
+<style>
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:28px;margin-top:22px}
+.wall figure{margin:0}.wall h3{margin:0 0 8px;font-size:20px}.meta{margin-top:10px;color:var(--mute);font-size:15px}
+</style>
+<section id="v-neste-dia" hidden><div class="day"><button class="ghost sq" id="np" aria-label="Dia anterior">‹</button><div><h2 id="nt"></h2><p class="sub" id="ns"></p></div><button class="ghost sq" id="nn" aria-label="Próximo dia">›</button></div><div class="wall" id="wall"></div></section>
+
+<style>
+#sug{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}#sug button{font-size:15px;min-height:44px}
+#hits{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px;margin-top:12px}
+#hits button{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;text-align:left;background:none;color:var(--ink);padding:0;font-weight:400;border-radius:8px}
+#hits .ph{width:76px;height:76px;border-radius:8px;overflow:hidden}#hits small{font-size:14px;color:var(--mute);display:block}
+</style>
+<section id="v-buscar" hidden><h2 style="margin-bottom:14px">Buscar memórias</h2><input type="search" id="q" aria-label="Buscar" placeholder="Palavra, pessoa ou lugar"><div id="sug"></div><p class="sub" id="qc" role="status"></p><div id="hits"></div></section>
+</main>
+
+<style>
+dialog{border:0;padding:18px;width:min(440px,94vw);max-height:94vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:18px}dialog::backdrop{background:#101616cc}
+.bar{display:flex;gap:8px;margin-top:16px}.bar .m{flex:1}
+</style>
+<dialog id="dlg" aria-labelledby="gt"><h2 id="gt" style="font-size:22px;margin-bottom:12px"></h2><div id="gb"></div><div class="bar"><button class="ghost sq" id="gp" aria-label="Memória anterior">‹</button><button class="ghost m" id="ge">Editar</button><button class="m" id="gc">Fechar</button><button class="ghost sq" id="gn" aria-label="Próxima memória">›</button></div></dialog>
+
+<script>{
+const $=i=>document.getElementById(i),KEY='memorias-em-dia-1',P=n=>String(n).padStart(2,'0');
+const M='janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(' '),W=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const cap=s=>s[0].toUpperCase()+s.slice(1),k=d=>d.getFullYear()+'-'+P(d.getMonth()+1)+'-'+P(d.getDate()),D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return k(d)};
+const today=()=>k(new Date()),long=s=>{const d=D(s);return`${d.getDate()} de ${M[d.getMonth()]} de ${d.getFullYear()}`};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const MOOD=[['Ótimo','M10 19q7 9 14 0'],['Bom','M11 21q6 4 12 0'],['Normal','M11 22h12'],['Cansado','M12 23q5-3 10 0'],['Difícil','M11 24q6-6 12 0']];
+const face=i=>`<svg class="face" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15"/><path d="${i===3?'M9 14h4M21 14h4':'M12 12v2M22 12v2'}${MOOD[i][1]}"/></svg>`;
+const COL=['#1b8fa6','#ff8157','#3f7f78','#3d4a78','#7f9aa8','#4d9a4b','#f08ca0','#d49a5c','#e8b04a','#2b4a78'];
+const S=[['Praia',['Vento bom e água morna','Primeiro mergulho do mês','Caminhada longa na areia','Jangada chegando cedo']],
+['Mirante',['O céu inteiro ficou laranja','Paramos só para olhar','Fim de tarde sem pressa','Luz bonita antes do jantar']],
+['Cafeteria',['Café demorado e conversa boa','Achei meu lugar preferido','Pausa que salvou o dia','Bolo de milho e café passado']],
+['Centro',['A cidade vista do alto','Voltando para casa a pé','Luzes acesas, rua tranquila','Noite de encontrar amigos']],
+['Em casa',['Chuva a tarde inteira','Dia de filme e cobertor','O cheiro de chuva entrou em casa','Guarda-chuva estreado']],
+['Parque',['Piquenique improvisado','Uma hora embaixo da árvore','Bicicleta pela manhã','Descobri um banco na sombra']],
+['Em casa',['Parabéns desafinado e feliz','Bolo de chocolate para todos','A vela que não apagava','Festa pequena, risada grande']],
+['Estrada',['Estrada cedo e música alta','Quase chegando na serra','Erramos o caminho e foi ótimo','Viagem curta, dia cheio']],
+['Varanda',['Terminei o livro, enfim','Dez páginas viraram cem','Leitura no silêncio','Um capítulo antes de dormir']],
+['Beira-mar',['Contagem regressiva à beira-mar','Fogos vistos de longe']]];
+const PEOPLE=['Ana','Beto','Clara','Davi'];
+const cache={};
+function ex(s){if(s in cache)return cache[s];const y=+s.slice(0,4);if(y<2024||s>'2026-12-30')return cache[s]=null;
+ let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,1540483477);h=(h^h>>>15)>>>0;
+ const ny=/12-31$/.test(s);if(!ny&&y>2024&&h%100<14)return cache[s]=null;
+ const i=ny?9:(h>>>7)%9,t=S[i][1],g=PEOPLE.filter((_,j)=>h>>>(12+j*3)&1&&h>>>(13+j*3)&1);
+ return cache[s]={s:i,f:t[ny?y%2:(h>>>4)%t.length],h:[0,1,1,0,2,1,3,1][h>>>20&7],l:S[i][0],g}}
+let mine={};try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==='object')mine=x}catch{}
+const get=s=>s in mine?mine[s]:ex(s);
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(mine));return true}catch{return false}};
+const pic=e=>e?.p&&/^data:image\/jpeg;base64,/.test(e.p)?`<img src="${esc(e.p)}" alt="">`:`<svg aria-hidden="true"><use href="#s${Number.isInteger(e?.s)?e.s:10}"/></svg>`;
+const pol=e=>`<div class="pol"><span class="ph">${pic(e)}</span><span class="cap">${esc(e.f)}</span></div>`;
+const meta=e=>`<p class="meta">${[MOOD[e.h]?.[0],esc(e.l),e.g?.length?'com '+esc(e.g.join(', ')):''].filter(Boolean).join(' · ')}</p>`;
+let st={d:today(),c:today().slice(0,7),y:false,n:today(),q:'',w:null},cur=null;
+const tab=()=>{const h=location.hash.slice(1);return['hoje','calendario','neste-dia','buscar'].includes(h)?h:'hoje'};
+const go=t=>{if(tab()===t)draw();else location.hash=t};
+// Hoje
+$('moods').innerHTML=MOOD.map((m,i)=>`<label><input type="radio" name="h" id="h${i}" value="${i}">${face(i)}${m[0]}</label>`).join('');
+const load=s=>{st.d=s;const e=get(s);st.w=e?{...e,g:[...(e.g||[])].join(', ')}:{f:'',l:'',g:'',h:null};$('msg').textContent='';fill()};
+function fill(){const w=st.w,t=today(),d=D(st.d);$('dt').textContent=st.d===t?'Hoje':st.d===add(t,-1)?'Ontem':cap(W[d.getDay()]);
+ $('ds').textContent=(st.d>=add(t,-1)?W[d.getDay()]+', ':'')+long(st.d);$('dn').disabled=st.d>=t;
+ $('frase').value=w.f;$('lugar').value=w.l;$('gente').value=w.g;document.querySelectorAll('[name=h]').forEach(i=>i.checked=+i.value===w.h);prev();
+ $('del').hidden=!get(st.d);$('del').textContent='Apagar este dia';$('ok').textContent=get(st.d)?'Salvar alterações':'Guardar memória'}
+function prev(){$('pv').innerHTML=pic(st.w);$('cap').textContent=st.w.f||'Sua frase aparece aqui';$('tag').textContent=st.w.p||Number.isInteger(st.w.s)?'Trocar foto':'Toque para escolher a foto'}
+$('f').oninput=()=>{const h=document.querySelector('[name=h]:checked');Object.assign(st.w,{f:$('frase').value,l:$('lugar').value,g:$('gente').value,h:h?+h.value:null});$('msg').textContent='';prev()};
+$('foto').onchange=e=>{const a=e.target.files[0];e.target.value='';if(!a)return;const u=URL.createObjectURL(a),i=new Image(),w=st.w;
+ i.onload=()=>{const m=Math.min(i.width,i.height),z=Math.min(700,m),c=document.createElement('canvas');c.width=c.height=z;c.getContext('2d').drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,z,z);w.p=c.toDataURL('image/jpeg',.72);URL.revokeObjectURL(u);if(w===st.w)prev()};
+ i.onerror=()=>{URL.revokeObjectURL(u);$('msg').textContent='Não consegui abrir essa imagem. Tente uma foto em JPG ou PNG.'};i.src=u};
+$('f').onsubmit=e=>{e.preventDefault();const w=st.w;if(!w.f.trim()&&!w.p&&!Number.isInteger(w.s)){$('msg').textContent='Escolha uma foto ou escreva uma frase.';$('frase').focus();return}
+ mine[st.d]={...w,f:w.f.trim(),l:w.l.trim(),g:w.g.split(',').map(x=>x.trim()).filter(Boolean)};const good=store();load(st.d);
+ $('msg').textContent=good?'Memória guardada. Ela já aparece no calendário.':'Guardada só até você fechar a página: o navegador está sem espaço.'};
+const twice=(b,t,f)=>{let a=0;b.onclick=()=>{if(Date.now()-a<4000){a=0;f()}else{a=Date.now();b.textContent=t}}};
+twice($('del'),'Toque de novo para apagar',()=>{mine[st.d]=null;store();load(st.d);$('msg').textContent='Dia apagado.'});
+twice($('reset'),'Toque de novo para confirmar',()=>{mine={};store();$('reset').textContent='Apagar meus testes';load(today());scrollTo(0,0)});
+$('dp').onclick=()=>load(add(st.d,-1));$('dn').onclick=()=>{if(st.d<today())load(add(st.d,1))};
+// Calendário
+const days=(y,m)=>new Date(y,m,0).getDate();
+function cal(){const[y,m]=st.c.split('-').map(Number),t=today();let n=0,tot=0;$('cm').textContent=st.y?'Ver mês':'Ver ano';
+ if(st.y){$('ct').textContent=y;let o='';for(let a=1;a<=12;a++){let c='<u class="x"></u>'.repeat(new Date(y,a-1,1).getDay());for(let d=1;d<=days(y,a);d++){const s=`${y}-${P(a)}-${P(d)}`,e=s<=t&&get(s);if(s<=t)tot++;if(e)n++;c+=`<u class="${s>t?'fut':''}"${e?` style="background:${COL[e.s]&&!e.p?COL[e.s]:'#e9503a'}"`:''}></u>`}o+=`<button data-m="${y}-${P(a)}">${cap(M[a-1])}<i>${c}</i></button>`}$('cal').innerHTML=`<div class="yr">${o}</div>`}
+ else{$('ct').textContent=`${cap(M[m-1])} de ${y}`;let o='DSTQQSS'.split('').map(x=>`<span aria-hidden="true">${x}</span>`).join('')+'<span></span>'.repeat(new Date(y,m-1,1).getDay());
+ for(let d=1;d<=days(y,m);d++){const s=`${y}-${P(m)}-${P(d)}`,e=s<=t&&get(s);if(s<=t)tot++;if(e)n++;o+=`<button data-d="${s}" class="${e?'on':''} ${s===t?'now':''}" ${s>t?'disabled':''} aria-label="${long(s)}${e?': '+esc(e.f):s>t?'':': adicionar memória'}">${e?`<span class="ph">${pic(e)}</span><b>${d}</b>`:d}</button>`}$('cal').innerHTML=`<div class="grid">${o}</div>`}
+ $('cc').textContent=tot?`${n} de ${tot} dias com memória. ${st.y?'Toque em um mês para abrir.':'Toque em um dia vazio para preencher.'}`:'Esse período ainda não chegou.';$('cn').disabled=st.y?y>=+t.slice(0,4):st.c>=t.slice(0,7)}
+const mv=n=>{const[y,m]=st.c.split('-').map(Number);st.c=k(new Date(y,m-1+(st.y?12*n:n),1)).slice(0,7);if(st.c>today().slice(0,7))st.c=today().slice(0,7);cal()};
+$('cp').onclick=()=>mv(-1);$('cn').onclick=()=>mv(1);$('cm').onclick=()=>{st.y=!st.y;cal()};
+$('cal').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){st.c=b.dataset.m;st.y=false;cal();scrollTo(0,0)}else if(get(b.dataset.d))show(b.dataset.d);else{load(b.dataset.d);go('hoje')}};
+// Neste dia
+function past(){const d=D(st.n),t=st.n===today();$('nt').textContent=`${d.getDate()} de ${M[d.getMonth()]}`;$('ns').textContent=t?'O que aconteceu neste dia':'Nos anos anteriores';$('nn').disabled=t;
+ let o='';const Y=d.getFullYear();for(let y=Y-1;y>=Y-10;y--){const s=y+st.n.slice(4);if(k(D(s))!==s)continue;const e=get(s);if(e)o+=`<figure><h3>Há ${Y-y} ${Y-y===1?'ano':'anos'}, em ${y}</h3>${pol(e)}${meta(e)}</figure>`}
+ $('wall').innerHTML=o||'<p class="sub">Nenhuma memória neste dia ainda. Ela começa a existir com o que você guardar hoje.</p>'}
+$('np').onclick=()=>{st.n=add(st.n,-1);past()};$('nn').onclick=()=>{st.n=add(st.n,1);past()};
+// Buscar
+$('sug').innerHTML=['Praia','Ana','bolo','chuva','café'].map(x=>`<button class="ghost">${x}</button>`).join('');
+function find(){const q=norm(st.q.trim());$('q').value=st.q;if(!q){$('qc').textContent='Digite algo ou toque em uma sugestão.';$('hits').innerHTML='';return}
+ const r=[];for(let s=today();s>='2024-01-01';s=add(s,-1)){const e=get(s);if(e&&norm([e.f,e.l,...(e.g||[])].join(' ')).includes(q))r.push([s,e])}
+ $('qc').textContent=r.length?`${r.length} ${r.length===1?'memória encontrada':'memórias encontradas'}${r.length>30?'. Mostrando as 30 mais recentes.':'.'}`:'Nada encontrado. Tente outra palavra.';
+ $('hits').innerHTML=r.slice(0,30).map(([s,e])=>`<button data-d="${s}"><span class="ph">${pic(e)}</span><span>${esc(e.f)||'Só a foto'}<small>${long(s)}</small><small>${esc([e.l,...(e.g||[])].filter(Boolean).join(', '))}</small></span></button>`).join('')}
+$('q').oninput=e=>{st.q=e.target.value;find()};$('sug').onclick=e=>{const b=e.target.closest('button');if(b){st.q=b.textContent;find()}};
+$('hits').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.d)};
+// Detalhe
+function near(s,n){for(let i=0;i<400;i++){s=add(s,n);if(s>today())return null;if(get(s))return s}return null}
+function show(s){cur=s;const e=get(s);$('gt').textContent=long(s);$('gb').innerHTML=pol(e)+meta(e);$('gp').disabled=!near(s,-1);$('gn').disabled=!near(s,1);if(!$('dlg').open)$('dlg').showModal()}
+$('gp').onclick=()=>{const s=near(cur,-1);if(s)show(s)};$('gn').onclick=()=>{const s=near(cur,1);if(s)show(s)};$('gc').onclick=()=>$('dlg').close();
+$('ge').onclick=()=>{$('dlg').close();load(cur);go('hoje')};$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+function draw(){const t=tab();document.querySelectorAll('main>section').forEach(x=>x.hidden=x.id!=='v-'+t);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(t==='hoje')fill();if(t==='calendario')cal();if(t==='neste-dia')past();if(t==='buscar')find();scrollTo(0,0)}
+addEventListener('hashchange',draw);load(st.d);draw();
+const start=d=>{if(d?.w&&d.d){st=d;draw()}},h=window.claude?.hot;h?.snapshot?.(()=>st);h?.ready?h.ready(start):start(h?.data);
+}</script></body></html>

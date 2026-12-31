@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "memorias", "runtimeExecutable": "node", "runtimeArgs": ["testes/apoio/servidor-local.mjs"], "port": 4174 }
+  ]
+}

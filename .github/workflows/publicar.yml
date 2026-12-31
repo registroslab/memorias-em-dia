@@ -1,0 +1,42 @@
+# Testa e publica a pasta app/ no GitHub Pages.
+# No GitHub: Settings > Pages > Source > GitHub Actions.
+# Roda a cada push na main e pelo botão "Run workflow".
+name: Publicar
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      # Marca a versão no sw.js: é o que faz o celular perceber que há versão nova. No versao.js, é o que aparece em Ajustes. Se a troca não acontecer, não publica.
+      - run: |
+          sed -i "s/VERSAO_LOCAL/$GITHUB_SHA/" app/sw.js app/js/versao.js
+          grep -q "const VERSAO = '$GITHUB_SHA'" app/sw.js
+          grep -q "const VERSAO = '$GITHUB_SHA'" app/js/versao.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app
+      - id: publicacao
+        uses: actions/deploy-pages@v4
