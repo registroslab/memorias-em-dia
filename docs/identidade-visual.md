@@ -33,13 +33,14 @@ Mesma estrutura, cor diferente. Quem usa um app sabe usar os outros; pela cor e 
 
 | Variável | Casa | Família | Séries | Memórias |
 |---|---|---|---|---|
-| `--principal` | `#0C3B2E` | `#12402F` | `#10233A` | `#263030` |
-| `--destaque` | `#E89A6B` | `#F5B83D` | `#A3BA97` | `#93B1C6` |
-| `--icone` (fundo do ícone) | `#CF9C75` | `#F5B83D` | `#A3BA97` | `#93B1C6` |
+| `--principal` | `#0C3B2E` | `#12402F` | `#10233A` | da foto |
+| `--destaque` | `#E89A6B` | `#F5B83D` | `#A3BA97` | da foto |
+| `--icone` (fundo do ícone) | `#CF9C75` | `#F5B83D` | `#A3BA97` | `#DDD5C9` |
 
 - `--principal`: topo, botão principal, aba ativa e foco. Texto branco por cima.
 - `--destaque`: faixa do topo, marca da aba ativa e realces. Texto `--texto` por cima. **Nunca** como cor de texto ou de ícone sobre fundo claro: não dá leitura.
 - `theme_color` do manifesto e `theme-color` da página: `--principal`. `background_color`: `--fundo`.
+- **Exceção do Memórias:** topo claro, para a foto ser a cor mais forte da tela. A linha de 4px do topo usa a cor do ícone, como nos outros. Ver seção 7.
 - Só tema claro.
 - Contraste mínimo: 4,5:1 em texto; 3:1 em contorno de campo, ícone e foco.
 - Cor nunca é o único sinal: acompanhe de texto, sinal ou ícone.
@@ -118,7 +119,7 @@ Ajustes, nesta ordem: situação da conexão, opções próprias do app, versão
 
 **Séries.** Cores por série, escala de notas e cores da retrospectiva continuam as de `docs/design.md`. Quadradinhos de episódio com canto reto. **Archivo** condensada só em número grande e código de episódio ("T1 E8", "154 h"), guardada no próprio app. A retrospectiva mantém o visual próprio, em tela cheia. Situação do envio, como "Salvo", sempre visível, com os textos atuais.
 
-**Memórias.** Foto como instantânea: cartão branco de canto 4px, sombra leve e a frase embaixo em letra manuscrita do próprio aparelho. No ano, cada dia usa a cor da foto.
+**Memórias.** Foto como instantânea: cartão branco de canto 4px, sombra leve e a frase embaixo em letra manuscrita do próprio aparelho. No ano, cada dia usa a cor da foto. **Cor do dia:** botões, textos de ação e aba ativa pegam um tom suave da foto aberta (`--dia`), com claridade fixa para manter a leitura; sem foto, tom papel `#C9BFB1`. Fundo `#FAFAFA`, topo na cor do fundo, botão principal claro com texto escuro. Ícone e linha do topo ficam sempre em papel `#DDD5C9`, e a câmera do ícone é branca por dentro.
 
 ## 8. Ícones
 

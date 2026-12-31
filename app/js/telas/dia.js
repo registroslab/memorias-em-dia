@@ -58,6 +58,7 @@ export function telaDia(data, app) {
 
   /** Mostra o que está em `atual`. Os campos de texto só mudam se o valor for outro, para o cursor não pular. */
   function mostrar() {
+    if (elemento.isConnected) app.pintar(atual.cor);
     for (const [campo, valor] of [[frase, atual.frase], [lugar, atual.lugar], [pessoas, atual.pessoas]]) {
       if (campo.value !== valor) campo.value = valor;
     }

@@ -53,6 +53,7 @@ ligarFotos(async (chaves, tamanho) => (await chamarApi(credenciais, 'fotos', { c
 const app = {
   registrar: guardar,
   avisar,
+  pintar,
   redesenhar: () => { ultimaMarca = ''; desenhar(); },
   voltar: () => (navegou ? history.back() : location.replace('#/hoje')),
   abrirDia: (data) => {
@@ -166,9 +167,16 @@ function desenhar() {
   const retomar = Object.hasOwn(ABAS, rota);
   rotaAberta = rota;
   telaAberta = abrirRota(rota, prontos);
+  pintar('');
   tela.replaceChildren(telaAberta.elemento);
   telaAberta.atualizar(prontos);
   return scrollTo(0, (retomar && rolagens.get(rota)) || 0);
+}
+
+/** O app pega o tom da foto aberta. Sem foto, volta ao tom padrão. */
+function pintar(cor) {
+  if (cor) document.documentElement.style.setProperty('--dia', cor);
+  else document.documentElement.style.removeProperty('--dia');
 }
 
 function telaSemDados({ estado }) {

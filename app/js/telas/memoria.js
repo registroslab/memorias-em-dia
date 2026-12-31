@@ -12,6 +12,7 @@ export function telaMemoria(data, app) {
     existe: ({ porDia }) => porDia.has(data),
     atualizar({ memorias, porDia }) {
       const memoria = porDia.get(data);
+      app.pintar(memoria.cor);
       const { anterior, proxima } = vizinhas(memorias, data);
       const seta = (nome, rotulo, destino) => {
         const botao = botaoSeta(nome, rotulo, () => app.trocarMemoria(destino));
